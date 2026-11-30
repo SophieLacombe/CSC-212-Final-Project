@@ -33,7 +33,7 @@ int main() {
 
     std::chrono::duration<double> duration = end - start;
 
-    std::cout << "\nExecution time: " << duration.count() << " milliseconds\n";
+    std::cout << "\nExecution time: " << duration.count() << " seconds\n";
 
 
     std::cout << "Done\n";

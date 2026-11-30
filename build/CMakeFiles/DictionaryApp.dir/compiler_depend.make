@@ -1458,6 +1458,7 @@ CMakeFiles/DictionaryApp.dir/src/main.cpp.o: /home/sophie/csc212/finalProject/sr
   /usr/include/c++/15/bits/basic_string.tcc \
   /usr/include/c++/15/bits/char_traits.h \
   /usr/include/c++/15/bits/charconv.h \
+  /usr/include/c++/15/bits/chrono.h \
   /usr/include/c++/15/bits/concept_check.h \
   /usr/include/c++/15/bits/cpp_type_traits.h \
   /usr/include/c++/15/bits/cxxabi_forced.h \
@@ -1484,6 +1485,7 @@ CMakeFiles/DictionaryApp.dir/src/main.cpp.o: /home/sophie/csc212/finalProject/sr
   /usr/include/c++/15/bits/ostream.h \
   /usr/include/c++/15/bits/ostream.tcc \
   /usr/include/c++/15/bits/ostream_insert.h \
+  /usr/include/c++/15/bits/parse_numbers.h \
   /usr/include/c++/15/bits/postypes.h \
   /usr/include/c++/15/bits/predefined_ops.h \
   /usr/include/c++/15/bits/ptr_traits.h \
@@ -1512,11 +1514,14 @@ CMakeFiles/DictionaryApp.dir/src/main.cpp.o: /home/sophie/csc212/finalProject/sr
   /usr/include/c++/15/bits/version.h \
   /usr/include/c++/15/cctype \
   /usr/include/c++/15/cerrno \
+  /usr/include/c++/15/chrono \
   /usr/include/c++/15/clocale \
   /usr/include/c++/15/concepts \
   /usr/include/c++/15/cstddef \
+  /usr/include/c++/15/cstdint \
   /usr/include/c++/15/cstdio \
   /usr/include/c++/15/cstdlib \
+  /usr/include/c++/15/ctime \
   /usr/include/c++/15/cwchar \
   /usr/include/c++/15/cwctype \
   /usr/include/c++/15/debug/assertions.h \
@@ -1532,9 +1537,11 @@ CMakeFiles/DictionaryApp.dir/src/main.cpp.o: /home/sophie/csc212/finalProject/sr
   /usr/include/c++/15/iosfwd \
   /usr/include/c++/15/iostream \
   /usr/include/c++/15/istream \
+  /usr/include/c++/15/limits \
   /usr/include/c++/15/new \
   /usr/include/c++/15/ostream \
   /usr/include/c++/15/pstl/pstl_config.h \
+  /usr/include/c++/15/ratio \
   /usr/include/c++/15/stdexcept \
   /usr/include/c++/15/streambuf \
   /usr/include/c++/15/string \
@@ -1923,8 +1930,6 @@ CMakeFiles/DictionaryApp.dir/external/imgui/imgui_draw.cpp.o:
 
 /usr/lib/x86_64-linux-gnu/libc_nonshared.a:
 
-/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0:
-
 /usr/lib/x86_64-linux-gnu/crti.o:
 
 /usr/lib/gcc/x86_64-linux-gnu/15/libstdc++.so:
@@ -1940,6 +1945,14 @@ CMakeFiles/DictionaryApp.dir/external/imgui/imgui_draw.cpp.o:
 /usr/include/c++/15/bits/stl_algo.h:
 
 /usr/include/c++/15/bits/algorithmfwd.h:
+
+/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0:
+
+/usr/include/c++/15/cstdint:
+
+/usr/include/c++/15/bits/parse_numbers.h:
+
+/usr/include/c++/15/bits/chrono.h:
 
 /home/sophie/csc212/finalProject/external/imgui/imgui_tables.cpp:
 
@@ -2197,6 +2210,8 @@ CMakeFiles/DictionaryApp.dir/suffix_array/search.cpp.o:
 
 /home/sophie/csc212/finalProject/external/imgui/backends/imgui_impl_opengl3.h:
 
+/usr/include/c++/15/chrono:
+
 /usr/include/x86_64-linux-gnu/sys/ucontext.h:
 
 /home/sophie/csc212/finalProject/external/imgui/backends/imgui_impl_opengl3.cpp:
@@ -2242,6 +2257,8 @@ CMakeFiles/DictionaryApp.dir/suffix_array/search.cpp.o:
 /usr/lib/gcc/x86_64-linux-gnu/15/include/avx512dqintrin.h:
 
 /usr/include/c++/15/string:
+
+/usr/include/c++/15/ratio:
 
 /usr/include/c++/15/stdexcept:
 
@@ -2404,6 +2421,8 @@ CMakeFiles/DictionaryApp.dir/suffix_array/search.cpp.o:
 /home/sophie/csc212/finalProject/external/imgui/imstb_rectpack.h:
 
 /usr/include/x86_64-linux-gnu/sys/types.h:
+
+/usr/include/c++/15/ctime:
 
 /usr/include/c++/15/stdlib.h:
 
