@@ -185,6 +185,28 @@ std::vector<Entry> Search::formatResults(
 
         results.push_back(entry);
     }
+    std::sort(
+    results.begin(),
+    results.end(),
+    [](const Entry& a, const Entry& b)
+    {
+        std::string wordA = a.word;
+        std::string wordB = b.word;
+
+        std::transform(
+            wordA.begin(),
+            wordA.end(),
+            wordA.begin(),
+            ::tolower);
+
+        std::transform(
+            wordB.begin(),
+            wordB.end(),
+            wordB.begin(),
+            ::tolower);
+
+        return wordA < wordB;
+    });
 
     return results;
 }

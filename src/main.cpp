@@ -34,6 +34,7 @@ int main()
         true);
 
     ImGui_ImplOpenGL3_Init("#version 130");
+    ImGui::GetIO().IniFilename = NULL;
 
     while (!glfwWindowShouldClose(window))
     {
