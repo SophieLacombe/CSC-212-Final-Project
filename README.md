@@ -6,3 +6,9 @@ Repository: https://github.com/benjihillard/English-Dictionary-Database
 
 The dataset consists of English words, parts of speech, and definitions obtained from publicly available dictionary sources.
 
+
+
+Nesscary installs
+-sudo apt install libglfw3-dev
+-sudo apt install libgl1-mesa-dev libglu1-mesa-dev
+-sudo apt install cmake
