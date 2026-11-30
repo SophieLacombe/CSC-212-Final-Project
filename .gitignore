@@ -8,3 +8,6 @@
 # Generated suffix array files
 suffix_array/suffixes.csv
 suffix_array/text.csv
+
+#Front-end
+build/DictionaryApp
