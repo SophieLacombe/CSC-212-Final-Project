@@ -152,6 +152,11 @@ int main()
 
                 ImGui::EndTabItem();
             }
+            if (ImGui::BeginTabItem("Performance"))
+            {
+                ImGui::Text("Search Performance Metrics");
+                ImGui::EndTabItem();
+            }
             ImGui::EndTabBar();
         }
         ImGui::End();
