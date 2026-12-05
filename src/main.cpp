@@ -2,6 +2,7 @@
 #include "backends/imgui_impl_glfw.h"
 #include "backends/imgui_impl_opengl3.h"
 #include <string>
+#include <chrono>
 #include "suffix_array/search.h"
 #include "Linear_Search/L_search.h"
 
@@ -52,6 +53,7 @@ int main()
             {
                 static char suffixWord[128] = "";
                 static std::vector<Entry> suffixResults;
+                static double suffixTime = 0.0;
 
                 ImGui::InputText(
                     "##SuffixWord",
@@ -60,10 +62,21 @@ int main()
 
                 if (ImGui::Button("Search Suffix"))
                 {
+                    auto suffix_start = std::chrono::high_resolution_clock::now();
+
                     suffixResults =
                         suffixSearch.formatResults(
                             suffixSearch.find(suffixWord));
+
+                    auto suffix_end = std::chrono::high_resolution_clock::now();
+
+                    suffixTime =
+                        std::chrono::duration<double, std::milli>(
+                            suffix_end - suffix_start).count();
                 }
+
+                ImGui::SameLine();
+                ImGui::Text("Time: %.3f ms", suffixTime);
 
                 ImGui::Separator();
 
@@ -94,6 +107,7 @@ int main()
             {
                 static char linearWord[128] = "";
                 static std::vector<LinearEntry> linearResults;
+                static double linearTime = 0.0;
 
                 ImGui::InputText(
                     "##LinearWord",
@@ -102,9 +116,17 @@ int main()
 
                 if (ImGui::Button("Search Linear"))
                 {
+                    auto linear_start = std::chrono::high_resolution_clock::now();
                     linearResults = linearSearch.format_results(linearSearch.find(linearWord));
+                    auto linear_end = std::chrono::high_resolution_clock::now();
+
+                    linearTime =
+                        std::chrono::duration<double, std::milli>(
+                            linear_end - linear_start).count();
             
                 }
+                ImGui::SameLine();
+                ImGui::Text("Time: %.3f ms", linearTime);
 
                 ImGui::Separator();
 
@@ -128,6 +150,11 @@ int main()
                     }
                 }
 
+                ImGui::EndTabItem();
+            }
+            if (ImGui::BeginTabItem("Performance"))
+            {
+                ImGui::Text("Search Performance Metrics");
                 ImGui::EndTabItem();
             }
             ImGui::EndTabBar();

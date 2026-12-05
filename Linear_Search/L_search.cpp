@@ -54,12 +54,18 @@ L_search::L_search(const std::string& textfile){
 std::vector<int> L_search::find(const std::string& input){
     std::vector<int> results;
 
+    std::string lowerInput = input;
+    for (char& c : lowerInput)
+    {
+        c = std::tolower(static_cast<unsigned char>(c));
+    }
+
     for(int i = 0; i < lower_text.size(); i++){
-        if(lower_text[i] == input[0]){
+        if(lower_text[i] == lowerInput[0]){
             int occurance = i;
             bool match = true;
-            for(int k = 1; k < input.size(); k++){
-                if(lower_text[i + k] != input[k]){
+            for(int k = 1; k < lowerInput.size(); k++){
+                if(lower_text[i + k] != lowerInput[k]){
                     match = false;
                     break;
                 }
@@ -73,9 +79,9 @@ std::vector<int> L_search::find(const std::string& input){
 
     return results;
   
- }
+}
 
- std::vector<LinearEntry> L_search::format_results(const std::vector<int>Matches){
+std::vector<LinearEntry> L_search::format_results(const std::vector<int>Matches){
     std::vector<LinearEntry> results;
     std::unordered_set<int> seenEntries;
 
@@ -118,4 +124,4 @@ std::vector<int> L_search::find(const std::string& input){
     }
     
     return results;
- }
+}
