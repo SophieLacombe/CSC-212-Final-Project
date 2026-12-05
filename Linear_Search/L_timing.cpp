@@ -33,6 +33,8 @@ void run_test(std::string name,
                 std::chrono::duration<double, std::milli>(end - start).count();
 
             row += std::to_string(time) + ",";
+            std::cout<<word<<std::endl;
+            
         }
 
         if (!row.empty())
@@ -42,6 +44,7 @@ void run_test(std::string name,
     }
 
     file << "\n";
+    
 }
 
 int main(){

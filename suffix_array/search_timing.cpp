@@ -32,7 +32,7 @@ void run_test(std::string name,
             double time =
                 std::chrono::duration<double, std::milli>(end - start).count();
 
-            row += std::to_string(time) + ",";
+            row += std::to_string(time) + ", ";
         }
 
         if (!row.empty())
@@ -49,76 +49,61 @@ int main(){
 
     std::ofstream file("suffix_search_timing.csv");
 
-    std::string testWords[] =
-    {
-        "apple",
-        "banana",
+    std::string common[5] = {
+        "time",
+        "people",
+        "water",
+        "house",
+        "work"
+    };
+
+    std::string medium[5] = {
         "computer",
+        "science",
         "dictionary",
         "algorithm",
-        "search",
-        "suffix",
-        "array",
-        "performance",
-        "structure"
+        "network"
     };
-    std::string prefixes[] =
-    {
-        "a",
-        "ap",
-        "alg",
+
+    std::string rare[5] = {
+        "xylophone",
+        "quartz",
+        "mnemonic",
+        "quagmire",
+        "serendipity"
+    };
+
+    std::string prefixes[5] = {
         "comp",
+        "algo",
         "dict",
-        "per",
-        "str"
+        "micro",
+        "trans"
     };
-    std::string suffixes[] =
-    {
-        "ing",
-        "tion",
-        "ary",
-        "ure",
-        "ism",
-        "ity",
-        "ness"
+
+    std::string longWords[5] = {
+        "internationalization",
+        "electromagnetism",
+        "characterization",
+        "institutionalized",
+        "photosynthesis"
     };
-    std::string fragments[] =
-    {
-        "put",
-        "tion",
-        "uct",
-        "for",
-        "arr",
-        "ear",
-        "uctu"
-    };
-    std::string shortQueries[] =
-    {
-        "a",
-        "e",
-        "i",
-        "o",
-        "u",
-        "th",
-        "er",
-        "in",
-        "an"
-    };  
-    std::string noMatches[] =
-    {
-        "xyzxyz",
+
+    std::string notFound[5] = {
+        "asdfghjkl",
         "qwertyuiop",
-        "notaword",
-        "abcdefghijk",
-        "123456"
+        "zzzzzzzz",
+        "notarealword",
+        "xyzabc123"
     };
+
     
-    run_test("Test Words", testWords, 10, timingSearch, file);
-    run_test("Prefixes", prefixes, 7, timingSearch, file);
-    run_test("Suffixes", suffixes, 7, timingSearch, file);
-    run_test("Fragments", fragments, 7, timingSearch, file);
-    run_test("Short Queries", shortQueries, 9, timingSearch, file);
-    run_test("No Matches", noMatches, 5, timingSearch, file);
+    run_test("Common", common, 5, timingSearch, file);
+    run_test("Medium", medium, 5, timingSearch, file);
+    run_test("Rare", rare, 5, timingSearch, file);
+    run_test("Prefixes", prefixes, 5, timingSearch, file);
+    run_test("Long Words", longWords, 5, timingSearch, file);
+    run_test("Not Found", notFound, 5, timingSearch, file);
 
     file.close();
 }
