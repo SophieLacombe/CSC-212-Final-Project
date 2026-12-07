@@ -1,14 +1,63 @@
+#include <string>
+#include <chrono>
+#include <GLFW/glfw3.h>
+#include <iostream>
+
 #include "imgui.h"
 #include "backends/imgui_impl_glfw.h"
 #include "backends/imgui_impl_opengl3.h"
-#include <string>
-#include <chrono>
 #include "suffix_array/search.h"
 #include "Linear_Search/L_search.h"
 
-#include <GLFW/glfw3.h>
+#define STB_IMAGE_IMPLEMENTATION
+#include "image_resources/stb_image.h"
 
-#include <iostream>
+struct TextureData
+{
+    GLuint id;
+    int width;
+    int height;
+};
+
+TextureData LoadTexture(const char* filename)
+{
+    TextureData result{};
+
+    int width, height, channels;
+
+    stbi_set_flip_vertically_on_load(false);
+
+    unsigned char* data =
+        stbi_load(filename, &width, &height, &channels, 4);
+
+    if (!data)
+        return result;
+
+    glGenTextures(1, &result.id);
+    glBindTexture(GL_TEXTURE_2D, result.id);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+
+    glTexImage2D(
+        GL_TEXTURE_2D,
+        0,
+        GL_RGBA,
+        width,
+        height,
+        0,
+        GL_RGBA,
+        GL_UNSIGNED_BYTE,
+        data
+    );
+
+    stbi_image_free(data);
+
+    result.width = width;
+    result.height = height;
+
+    return result;
+}
 
 int main()
 {
@@ -36,6 +85,12 @@ int main()
 
     ImGui_ImplOpenGL3_Init("#version 130");
     ImGui::GetIO().IniFilename = NULL;
+
+    TextureData LinearVsSuffix =
+    LoadTexture("../image_resources/LinearVsSuffix.png");
+
+    TextureData PerformanceImprovement =
+    LoadTexture("../image_resources/PerformanceImprovement.png");
 
     while (!glfwWindowShouldClose(window))
     {
@@ -152,9 +207,37 @@ int main()
 
                 ImGui::EndTabItem();
             }
+            
             if (ImGui::BeginTabItem("Performance"))
             {
                 ImGui::Text("Search Performance Metrics");
+
+                ImGui::Text("Linear Search vs. Suffix Array Search");
+                float maxWidth = 700.0f;
+
+                float scale =
+                    maxWidth / LinearVsSuffix.width;
+
+                ImGui::Image(
+                    (ImTextureID)(intptr_t)LinearVsSuffix.id,
+                    ImVec2(
+                        LinearVsSuffix.width * scale,
+                        LinearVsSuffix.height * scale
+                    )
+                );
+
+                ImGui::Text("Performance Improvement");
+                scale =
+                    maxWidth / PerformanceImprovement.width;
+
+                ImGui::Image(
+                    (ImTextureID)(intptr_t)PerformanceImprovement.id,
+                    ImVec2(
+                        PerformanceImprovement.width * scale,
+                        PerformanceImprovement.height * scale
+                    )
+                );
+                
                 ImGui::EndTabItem();
             }
             ImGui::EndTabBar();
@@ -192,5 +275,7 @@ int main()
     glfwDestroyWindow(window);
     glfwTerminate();
 
+    glDeleteTextures(1, &LinearVsSuffix.id);
+    glDeleteTextures(1, &PerformanceImprovement.id);
     return 0;
 }
