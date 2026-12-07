@@ -210,7 +210,11 @@ int main()
             
             if (ImGui::BeginTabItem("Performance"))
             {
+                ImGui::SetWindowFontScale(1.5f);
                 ImGui::Text("Search Performance Metrics");
+                ImGui::SetWindowFontScale(1.0f);
+
+                ImGui::Spacing();
 
                 ImGui::Text("Linear Search vs. Suffix Array Search");
                 float maxWidth = 700.0f;
@@ -226,6 +230,7 @@ int main()
                     )
                 );
 
+                ImGui::Text(" ");
                 ImGui::Text("Performance Improvement");
                 scale =
                     maxWidth / PerformanceImprovement.width;
@@ -236,6 +241,12 @@ int main()
                         PerformanceImprovement.width * scale,
                         PerformanceImprovement.height * scale
                     )
+                );
+
+                ImGui::Separator();
+                ImGui::TextWrapped(
+                    "Charts were generated from cleaned benchmark data. "
+                    "The complete dataset and clean spreadsheet are available in the project README."
                 );
                 
                 ImGui::EndTabItem();
