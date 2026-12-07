@@ -15,6 +15,10 @@ add_executable(
     suffix_array/search.cpp
     Linear_Search/L_search.cpp
 
+    image_resources/LinearVsSuffix.png
+    image_resources/PerformanceImprovement.png
+    image_resources/stb_image.h
+
     external/imgui/imgui.cpp
     external/imgui/imgui_draw.cpp
     external/imgui/imgui_tables.cpp
@@ -22,6 +26,8 @@ add_executable(
 
     external/imgui/backends/imgui_impl_glfw.cpp
     external/imgui/backends/imgui_impl_opengl3.cpp
+
+
 )
 
 target_include_directories(
@@ -30,6 +36,7 @@ target_include_directories(
     .
     external/imgui
     external/imgui/backends
+    
 )
 
 target_link_libraries(
