@@ -3,13 +3,13 @@
 ## 1. Project Overview
 
 ### Team Members
-- [Brendan Bates - brendan.bates@uri.edu]
-- [Sophie Lacombe — sophie.lacombe@uri.edu]
+- Brendan Bates - brendan.bates@uri.edu
+- Sophie Lacombe — sophie.lacombe@uri.edu
 
 ### TA or Instructor Consultation
 Wilhelmina Aumann
-Presented proposal at Tyler hall top floor
-Presented finished product during lab in the libary 
+- Presented proposal at Tyler hall top floor
+- Presented finished product during lab in the libary 
 
 ### GitHub Repository
 https://github.com/SophieLacombe/CSC-212-Final-Project
