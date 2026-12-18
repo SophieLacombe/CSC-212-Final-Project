@@ -133,11 +133,8 @@ The algorithm stores the set of matching positions found during the search.
 
 To evaluate the effectiveness of the suffix array implementation, search times were measured for a variety of test queries and compared against a naive linear search of the dictionary database. Figure 1 shows the average search time for each query using both approaches.
 
-<p align="left">
-  <img src="image_resources/LinearVsSuffix.png" alt="Suffix Search Example" width="500">
-</p>
+![Average Linear and Suffix Array Search Times](image_resources/LinearVsSuffix.png){width=350px}
 
-*Figure 1: Average Linear and Suffix Array Search Times*
 
 The results demonstrate a substantial performance advantage for the suffix array search method. Across all test words, suffix array searches consistently completed in only a few milliseconds, while the linear search often required several seconds and exhibited significant variation between queries. Some searches, such as "time" and "comp," took considerably longer than others, with the longest search reaching approximately 17,000 ms.
 
@@ -147,11 +144,7 @@ Figure 1 also shows that the performance of the linear search depends heavily on
 
 Figure 2 illustrates the performance improvement achieved by the suffix array search relative to the linear search for each test query. The performance gain was calculated as the ratio of the linear search time to the suffix array search time, indicating how many times faster the suffix array implementation was for a given search term.
   
-<p align="left">
-  <img src="image_resources/PerformanceImprovement.png" alt="Suffix Search Example" width="500">
-</p>
-
-*Figure 2: Performance Improvement of Suffix Array Search*
+![Performance Improvement of Suffix Array Search](image_resources/PerformanceImprovement.png){width=300px}
 
 The results show that the suffix array implementation consistently outperformed the linear search, often by several orders of magnitude. For many queries, the suffix array search was over 150,000 times faster than the linear search. The greatest improvement was observed for the term "institutionalized," while even the lowest improvements still favored the suffix array approach. These results reinforce the findings from Figure 2 and demonstrate that the preprocessing required to construct the suffix array provides substantial benefits during search operations. As the size of the dictionary  and number of queries grows, this performance advantage becomes increasingly significant, making the suffix array a more scalable solution for large text datasets.
 
@@ -165,6 +158,7 @@ However, Copilot occasionally suggested approaches that did not align with the g
 
 ## 7. Team Contributions
 Brendan Bates
+
 - Linear-search implementation
 - Initial timing framework
 - Report writing
